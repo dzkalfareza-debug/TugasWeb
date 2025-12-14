@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sejarah Gunung Arjuno</title>
+    
+    <style>
+        /* Atur ulang gaya dasar */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f9;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Gaya Header */
+        header {
+            background-color: #4CAF50; /* Warna hijau khas alam */
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.5em;
+        }
+
+        /* Gaya Main Content */
+        main {
+            max-width: 1000px;
+            margin: 20px auto;
+            padding: 0 20px;
+        }
+
+        /* Gaya Section (Pengantar dan Sejarah) */
+        section {
+            background-color: white;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        section h2 {
+            color: #2e8b57; /* Hijau tua */
+            border-bottom: 3px solid #4CAF50;
+            padding-bottom: 10px;
+            margin-top: 0;
+        }
+
+        /* Gaya Card untuk detail sejarah */
+        .sejarah {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px; /* Jarak antar card */
+            flex-wrap: wrap; /* Agar responsif di layar kecil */
+        }
+
+        .card {
+            background-color: #e8f5e9; /* Latar belakang card lebih terang */
+            padding: 15px;
+            border-radius: 6px;
+            flex: 1; /* Agar card membesar mengisi ruang */
+            min-width: 280px; /* Lebar minimum agar tidak terlalu sempit */
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px); /* Efek melayang saat di-hover */
+        }
+
+        .card h3 {
+            color: #388e3c; /* Warna hijau sedang */
+            margin-top: 0;
+        }
+
+        /* Gaya Footer */
+        footer {
+            text-align: center;
+            padding: 15px 0;
+            background-color: #333;
+            color: white;
+            position: relative;
+            bottom: 0;
+            width: 100%;
+        }
+
+        /* Gaya Responsif Sederhana */
+        @media (max-width: 768px) {
+            .sejarah {
+                flex-direction: column; /* Card akan disusun vertikal di layar kecil */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Gunung Arjuno: Kisah dari Tanah Jawa</h1>
+    </header>
+
+    <main>
+        <section class="intro">
+            <h2>Mengenal Gunung Arjuno</h2>
+            <p>Gunung Arjuno adalah gunung berapi kerucut (stratovolcano) yang terletak di Jawa Timur, berbatasan dengan Kota Batu, Kabupaten Malang, dan Kabupaten Pasuruan. Dengan ketinggian 3.339 mdpl, ia merupakan gunung tertinggi kedua di Jawa Timur setelah Gunung Semeru. Gunung ini bersebelahan dan sering disebut bersamaan dengan Gunung Welirang.</p>
+        </section>
+
+        <section class="sejarah">
+            <div class="card">
+                <h3>Asal Usul Nama "Arjuno"</h3>
+                <p>Nama Arjuno diambil dari salah satu tokoh pewayangan dalam epos Mahabharata, yaitu Arjuna. Arjuna dikenal sebagai salah satu dari lima bersaudara Pandawa yang memiliki kesaktian luar biasa.</p>
+            </div>
+
+            <div class="card">
+                <h3>Kisah Pertapaan</h3>
+                <p><i>Menurut legenda</i>, Gunung Arjuno merupakan tempat yang sakral dan menjadi lokasi "pertapaan" bagi Arjuna untuk mencari dan meningkatkan kesaktiannya. Dikisahkan, ia bertapa berbulan-bulan di gunung yang saat itu masih berupa gunung rindang nan sejuk.</p>
+            </div>
+            
+            <div class="card">
+                <h3>Warisan Budaya</h3>
+                <p>Hingga kini, di lereng-lereng gunung Arjuno terdapat banyak <b>situs bersejarah</b> atau <b>petilasan</b> yang dipercaya peninggalan masa kerajaan, termasuk era Majapahit. Beberapa di antaranya adalah Goa Antaboga dan Candi Sepilar yang berkaitan dengan kisah Pandawa.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Informasi Gunung Arjuno</p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sejarah Gunung Semeru</title>
+    
+    <style>
+        /* Atur ulang gaya dasar */
+        body {
+            font-family: 'Georgia', 'Times New Roman', Times, serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f0f3f5;
+            color: #2c3e50;
+            line-height: 1.6;
+        }
+
+        /* Gaya Header */
+        header {
+            background-color: #2980b9; /* Biru tua, mencerminkan langit pegunungan */
+            color: white;
+            padding: 30px 0;
+            text-align: center;
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+            margin-bottom: 20px;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 3em;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* Gaya Main Content */
+        main {
+            max-width: 1100px;
+            margin: 20px auto;
+            padding: 0 20px;
+        }
+
+        /* Gaya Section (Kotak Konten) */
+        section {
+            background-color: white;
+            padding: 30px;
+            margin-bottom: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            border-left: 5px solid #e74c3c; /* Garis merah, menandakan aktivitas gunung api */
+        }
+
+        section h2 {
+            color: #e74c3c; /* Merah cerah */
+            margin-top: 0;
+            font-size: 2em;
+            padding-bottom: 10px;
+            border-bottom: 1px dashed #bdc3c7;
+        }
+
+        /* Gaya Legenda dan Letusan */
+        .content-grid {
+            display: flex;
+            gap: 30px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .info-card {
+            flex: 1;
+            min-width: 300px;
+            padding: 20px;
+            background-color: #ecf0f1; /* Abu-abu muda */
+            border-radius: 8px;
+            border: 1px solid #bdc3c7;
+        }
+
+        .info-card h3 {
+            color: #2980b9;
+            border-bottom: 2px solid #2980b9;
+            padding-bottom: 5px;
+            margin-top: 0;
+        }
+        
+        /* Gaya Daftar Letusan (Timeline) */
+        .timeline {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .timeline li {
+            background: #fdfdfd;
+            border-left: 3px solid #e74c3c;
+            margin-bottom: 15px;
+            padding: 10px 15px;
+            position: relative;
+        }
+
+        .timeline li::before {
+            content: '•';
+            color: #e74c3c;
+            font-weight: bold;
+            display: inline-block;
+            width: 1em;
+            margin-left: -1em;
+        }
+
+
+        /* Gaya Footer */
+        footer {
+            text-align: center;
+            padding: 20px 0;
+            background-color: #34495e; /* Abu-abu gelap */
+            color: white;
+            margin-top: 30px;
+            border-top: 5px solid #2c3e50;
+        }
+
+        /* Media Queries untuk responsif */
+        @media (max-width: 768px) {
+            .content-grid {
+                flex-direction: column;
+            }
+            header h1 {
+                font-size: 2em;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Mahameru: Puncak Para Dewa</h1>
+        <p>Gunung Semeru, Titik Tertinggi di Pulau Jawa (3.676 mdpl)</p>
+    </header>
+
+    <main>
+        <section class="intro">
+            <h2>Pengenalan Singkat</h2>
+            <p>Gunung Semeru adalah gunung berapi kerucut aktif yang terletak di Jawa Timur, Indonesia. Puncak tertingginya dikenal sebagai <b>Mahameru</b>, yang berarti 'Meru Agung'. Secara geografis, Semeru terletak di antara Kabupaten Malang dan Kabupaten Lumajang. Kawah aktifnya, Jonggring Saloko, secara rutin mengeluarkan awan panas dan asap, menunjukkan karakter letusan jenis Strombolian yang berkelanjutan.</p>
+        </section>
+
+        <section class="sejarah-legenda">
+            <h2>Legenda: Paku Bumi Pulau Jawa</h2>
+            <div class="content-grid">
+                <div class="info-card">
+                    <h3>Kitab Tantu Pagelaran</h3>
+                    <p>Menurut kitab kuno abad ke-15, Tantu Pagelaran, Pulau Jawa dulunya terombang-ambing di lautan. Para dewa (Dewa Wisnu dan Dewa Brahma) memutuskan untuk memindahkan puncak Gunung Meru dari India ke Pulau Jawa sebagai "paku bumi" agar pulau stabil.</p>
+                </div>
+                <div class="info-card">
+                    <h3>Proses Pemindahan</h3>
+                    <p>Gunung Meru dibawa dari India, tetapi ketika diletakkan di barat Pulau Jawa, ujung timur pulau terangkat. Setelah dipindahkan ke timur, gunung itu dimiringkan dan puncaknya dipotong untuk menjaga keseimbangan. Potongan puncaknya diyakini menjadi <u>Gunung Penanggungan</u>.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="riwayat-letusan">
+            <h2>Riwayat Aktivitas Vulkanik (Sejarah Erupsi)</h2>
+            <p>Semeru memiliki sejarah letusan yang panjang dan terekam sejak abad ke-19. Aktivitasnya bersifat sporadis dan terus-menerus.</p>
+            
+            <ul class="timeline">
+                <li>1818: Catatan letusan pertama yang terekam.</li>
+                <li>1941 - 1942: Terjadi erupsi jangka panjang dengan aliran lava hingga menimbun pos pengairan.</li>
+                <li>1967 - Sekarang: Gunung Semeru berada dalam kondisi letusan yang hampir konstan.</li>
+                <li>1977: Letusan besar menghasilkan awan panas guguran sejauh 10 km ke Besuk Kembar.</li>
+                <li>2000-an: Aktivitas erupsi terus dicatat (2002, 2004, 2005, 2007, 2008).</li>
+                <li>Terbaru: Erupsi signifikan sering terjadi, termasuk pada Desember 2021, yang menghasilkan guguran awan panas yang meluncur jauh.</li>
+            </ul>
+        </section>
+    </main>
+
+    <footer>
+        <p>Informasi diambil dari berbagai sumber vulkanologi dan legenda rakyat.</p>
+    </footer>
+
+</body>
+</html>

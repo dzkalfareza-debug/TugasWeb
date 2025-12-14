@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Story – Pengalaman Mendaki</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f5f6fa;
+        margin: 0;
+        padding: 0;
+    }
+
+    /* ---------- HEADER ---------- */
+    header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 18px 40px;
+        background: #ffffff;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.07);
+        border-radius: 0 0 18px 18px;
+    }
+
+    .logo {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .logo h1 {
+        margin: 0;
+        font-size: 22px;
+        font-weight: 700;
+        color: #6236ff;
+    }
+
+    .logo span {
+        font-size: 15px;
+        color: #555;
+    }
+
+    /* ---------- NAV MENU ---------- */
+    nav ul {
+        display: flex;
+        gap: 30px;
+        list-style: none;
+        margin: 0;
+    }
+
+    nav a {
+        text-decoration: none;
+        font-size: 16px;
+        color: #555;
+        padding: 8px 16px;
+        border-radius: 12px;
+        transition: 0.2s;
+        font-weight: 500;
+    }
+
+    nav a:hover {
+        background: #f0f0f0;
+        font-weight: 600;
+        color: #333;
+    }
+
+    /* ---------- ACTIVE MENU (SAMA SEPERTI FOTO) ---------- */
+    nav a.active {
+        background: #f0f0f0;
+        font-weight: 700;       /* bold */
+        color: #333;
+    }
+
+    /* ---------- SECTION ---------- */
+    .section {
+        padding: 30px 40px;
+    }
+
+    .section h2 {
+        font-size: 28px;
+        margin-bottom: 10px;
+    }
+
+    .section p {
+        margin-top: 0;
+        margin-bottom: 30px;
+        color: #444;
+        font-size: 16px;
+    }
+
+    /* GRID */
+    .story-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 25px;
+    }
+
+    /* CARD */
+    .story-card {
+        background: #fff;
+        border-radius: 14px;
+        padding: 20px;
+        box-shadow: 0 3px 12px rgba(0,0,0,0.12);
+        transition: 0.2s;
+    }
+
+    .story-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 5px 16px rgba(0,0,0,0.18);
+    }
+
+    .story-card img {
+        width: 100%;
+        height: 180px;
+        object-fit: cover;
+        border-radius: 10px;
+        margin-bottom: 15px;
+        background: #eee;
+    }
+
+    .story-card h3 {
+        font-size: 18px;
+        margin: 0;
+        margin-bottom: 8px;
+        color: #000;
+    }
+
+    .story-card p {
+        margin-top: 0;
+        margin-bottom: 20px;
+        font-size: 15px;
+        color: #555;
+        line-height: 1.4;
+    }
+
+    /* RESPONSIVE */
+    @media(max-width: 1100px) {
+        .story-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    @media(max-width: 700px) {
+        nav ul {
+            gap: 12px;
+        }
+        .story-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="logo">
+            <h1>Explore the mountain</h1>
+            <span>Alam & Petualangan</span>
+        </div>
+
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="destinasi.html">Destinasi</a></li>
+                <li><a href="galery.html">Galeri</a></li>
+                <li><a href="story.html" class="active">Story</a></li>
+            </ul>
+        </nav>
+    </header>
+
+
+<div class="section">
+    <h2>Story — Pengalaman Mendaki</h2>
+    <p>Cuplikan Pendakian.</p>
+
+    <div class="story-grid">
+
+        <!-- CARD 1 -->
+        <div class="story-card">
+            <img src="arjuno.jpg" alt="Arjuno">
+            <h3>Menginjak Puncak Arjuno</h3>
+            <p>Rute hutan dan savana — pengalaman dua hari yang berkesan.</p>
+        </div>
+
+        <!-- CARD 2 -->
+        <div class="story-card">
+            <img src="Rinjani.jpeg" alt="Rinjani">
+            <h3>Segara Anak — Rinjani</h3>
+            <p>Danau kawah yang menyejukkan setelah pendakian yang menantang.</p>
+        </div>
+
+        <!-- CARD 3 -->
+        <div class="story-card">
+            <img src="semeru.jpg" alt="Semeru">
+            <h3>Sunrise Dari Semeru</h3>
+            <p>Momen yang harmoni dan sempurna antara kemegahan gunung dan kesuburan bumi.</p>
+        </div>
+
+        <!-- CARD 4 -->
+        <div class="story-card">
+            <img src="Bromo.jpeg" alt="Bromo">
+            <h3>Sunset Dari Bromo</h3>
+            <p>Momen yang menakjubkan saat matahari terbit di Taman Nasional Bromo Tengger Semeru.</p>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>

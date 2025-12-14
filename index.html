@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Explore the mountain</title>
+<meta name="description" content="Explore the mountain — situs pariwisata gunung dengan nuansa modern." />
+<link rel="icon" href="data:," />
+<style>
+ :root{
+  --bg:#f7f8fa;           /* Warna background utama */
+  --card:#ffffff;         /* Warna kartu */
+  --muted:#6b7280;        /* Warna teks yang redup */
+  --txt:#0b1220;          /* Warna teks utama */
+  --accent:#2b8cff;       /* Warna aksen biru */
+  --accent-2:#6b46c1;     /* Warna aksen ungu */
+  --glass: rgba(11,18,32,0.04); /* Efek kaca */
+  --shadow: 0 8px 24px rgba(11,18,32,0.06); /* Bayangan */
+  --radius:14px;          /* Radius border default */
+  --container:1100px;     /* Lebar container */
+  --ui:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;        /* Font utama */
+  --transition: 300ms cubic-bezier(.2,.9,.2,1); /* Transisi smooth */
+}
+  
+  *{box-sizing:border-box;margin:0;padding:0}     /* Reset: hitung lebar termasuk padding + hilangkan margin/padding default */
+html,body{height:100%}                            /* Set tinggi penuh untuk html & body */
+body{
+  font-family:var(--ui);                          /* Font utama menggunakan variable --ui */
+  background:var(--bg);                           /* Background pakai variable --bg */
+  color:var(--txt);                               /* Warna teks */
+  -webkit-font-smoothing:antialiased;             /* Membuat font lebih halus */
+  line-height:1.5;                                /* Jarak antar baris teks */
+  overflow-x:hidden;                              /* Mencegah scroll horizontal */
+  transition:background var(--transition), 
+              color var(--transition);            /* Efek transisi smooth untuk tema */
+}
+
+.container{
+  max-width:var(--container);                     /* Lebar maksimum container (1100px) */
+  margin:0 auto;                                  /* Tengah secara horizontal */
+  padding:2rem;                                   /* Ruang dalam 2rem */
+}
+
+/* NAV */
+header.top{
+  position:sticky;                                /* Header tetap menempel saat scroll */
+  top:12px;                                       /* Jarak 12px dari atas */
+  z-index:120;                                    /* Di depan elemen lain */
+  padding:0 1rem;                                 /* Padding kiri-kanan */
+}
+
+  .nav{
+  display:flex;                                   /* Membuat nav menjadi flexbox */
+  align-items:center;                             /* Posisi vertikal sejajar tengah */
+  justify-content:space-between;                  /* Elemen kiri & kanan berjauhan */
+  padding:.7rem 1rem;                             /* Ruang dalam nav */
+  border-radius:12px;                             /* Sudut melengkung */
+  background:var(--card);                         /* Warna background card */
+  box-shadow:var(--shadow);                       /* Efek bayangan */
+  transition:background var(--transition),
+             box-shadow var(--transition);        /* Transisi smooth */
+}
+
+.brand{
+  font-weight:800;                                /* Tulisan tebal */
+  color:var(--accent-2);                          /* Warna teks */
+  letter-spacing:.6px;                            /* Spasi antar huruf */
+  font-size:1.05rem;                              /* Ukuran teks */
+}
+
+.nav a{
+  color:var(--muted);                             /* Warna teks link */
+  text-decoration:none;                           /* Hilangkan garis bawah */
+  margin-left:1rem;                               /* Jarak antar link */
+  padding:.45rem .7rem;                           /* Ruang dalam link */
+  border-radius:8px;                              /* Sudut membulat */
+  font-weight:600;                                /* Teks agak tebal */
+}
+
+.nav a:hover,
+.nav a.active{
+  background:rgba(0,0,0,0.04);                  /* Hover background */
+  color:var(--txt);                               /* Warna teks saat aktif/hover */
+}
+
+.controls{
+  display:flex;                                   /* Area tombol (mode dll) */
+  align-items:center;                             /* Rata tengah vertikal */
+  gap:.6rem;                                       /* Jarak antar elemen */
+}
+
+/* HERO */
+.hero{
+  position:relative;                               /* Untuk positioning anak-anaknya */
+  min-height:78vh;                                 /* Tinggi minimal area hero */
+  display:flex;                                    /* Flex container */
+  align-items:center;                              /* Konten pusat vertikal */
+  overflow:hidden;                                 /* Potong video yang keluar area */
+  border-radius:16px;                              /* Bentuk rounded */
+  margin:2rem 0;                                   /* Jarak atas-bawah */
+  padding:2rem;                                    /* Ruang dalam */
+  background:linear-gradient(180deg,               
+    rgba(0,0,0,0.02),
+    rgba(255,255,255,0.02));                     /* Gradasi lembut */
+  box-shadow:var(--shadow);                        /* Bayangan */
+}
+
+.hero-video {
+  position:absolute;                               /* Video jadi background */
+  inset:0;                                         /* Set atas=0, kanan=0, dsb (full) */
+  width:100%;
+  height:100%;
+  overflow:hidden;                                 /* Potong area luar */
+  border-radius:16px;                              /* Sama seperti hero */
+  z-index:0;                                       /* Di belakang overlay & konten */
+  opacity:.95;                                     /* Transparansi video */
+  transform:scale(1.03);                           /* Sedikit diperbesar */
+}
+
+.hero-video video {
+  min-width:100%;                                  /* Pastikan selalu menutupi area */
+  min-height:100%;
+  position:absolute;
+  top:50%; left:50%;                               /* Letakkan di tengah */
+  transform:translate(-50%, -50%);                 /* Geser supaya tepat center */
+  object-fit:cover;                                /* Isi penuh area tanpa distorsi */
+  filter:contrast(95%) saturate(95%);              /* Tone video lebih lembut */
+}
+
+.hero-overlay{
+  position:absolute; inset:0;                      /* Layer gradasi di atas video */
+  background:linear-gradient(180deg,
+    rgba(255,255,255,0.0),
+    rgba(0,0,0,0.2));                            /* Layer gelap bawah */
+  border-radius:16px;
+  z-index:1;                                       /* Di atas video */
+}
+
+.hero-inner{
+  position:relative;
+  z-index:3;                                       /* Konten paling atas */
+  display:grid;                                    /* Layout 2 kolom */
+  grid-template-columns:1fr 420px;                 /* Teks 1fr, kartu 420px */
+  gap:2rem;                                        /* Jarak antar kolom */
+  align-items:center;                              /* Rata vertikal */
+  width:100%;
+}
+
+@media (max-width:980px){
+  .hero-inner{ grid-template-columns:1fr }          /* Mobile: jadi 1 kolom */
+}
+
+.hero p{
+  color:white;                                    /* Warna putih karena video gelap */
+  max-width:60ch;                                   /* Batas lebar teks */
+  margin-bottom:1rem;                               /* Jarak bawah */
+}
+
+.hero-card{
+  background:var(--card);                           /* Kartu di sisi kanan */
+  padding:1rem;
+  border-radius:12px;
+  box-shadow:var(--shadow);
+  display:flex;
+  flex-direction:column;
+  gap:.6rem;                                        /* Jarak antar elemen dalam kartu */
+}
+
+.hero-card img{
+  width:100%;
+  height:220px;
+  object-fit:cover;                                 /* Gambar tetap rapi */
+  border-radius:10px;
+  display:block;
+}
+
+/* Sections umum */
+section.block{
+  padding:3rem 0;                                   /* Jarak atas bawah */
+}
+
+.section-title h3{
+  margin:0;
+  color:var(--txt);                                 /* Warna teks judul */
+}
+
+.section-sub{
+  color:var(--muted);                               /* Warna teks abu */
+  margin-bottom:1rem;                               /* Jarak bawah */
+}
+
+
+  /* Destination */
+  .features{
+  display:grid;     /* Membuat layout grid */
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));   /* Jumlah kolom menyesuaikan ukuran layar */
+  gap:1rem;        /* Jarak antar card */
+  margin-top:1rem;        /* Jarak atas */
+}
+
+.feature{
+  background:var(--card);                                /* Warna card */
+  padding:1rem;                                          /* Ruang dalam card */
+  border-radius:12px;                                    /* Sudut membulat */
+  min-height:160px;                                      /* Tinggi minimum card */
+  box-shadow:var(--shadow);                              /* Bayangan */
+  transition:transform .3s;                              /* Animasi saat hover */
+}
+
+.feature:hover{
+  transform:translateY(-6px);                            /* Naik sedikit saat hover */
+}
+
+/* Gallery */
+.gallery-grid{
+  display:grid;                                          /* Grid untuk galeri */
+  grid-template-columns:repeat(4,1fr);                   /* 4 kolom */
+  gap:10px;                                              /* Jarak antar gambar */
+}
+
+@media(max-width:900px){
+  .gallery-grid{grid-template-columns:repeat(2,1fr)}     /* Mobile: jadi 2 kolom */
+}
+
+.gallery-item img{
+  width:100%;                                            /* Full lebar kolom */
+  height:160px;                                          /* Tinggi gambar */
+  object-fit:cover;                                      /* Agar tidak melebar */
+  border-radius:10px;                                    /* Sudut membulat */
+}
+
+/* Story */
+.story-grid{
+  display:grid;                                          /* Grid untuk kartu cerita */
+  grid-template-columns:repeat(4,1fr);                   /* 4 kolom */
+  gap:12px;                                              /* Jarak antar card */
+}
+
+@media(max-width:900px){
+  .story-grid{grid-template-columns:repeat(2,1fr)}       /* Mobile: 2 kolom */
+}
+
+.story-card{
+  background:var(--card);                                /* Background card */
+  padding:1rem;                                          /* Ruang dalam */
+  border-radius:12px;                                    /* Sudut membulat */
+  box-shadow:var(--shadow);                              /* Bayangan */
+}
+
+.story-card img{
+  width:100%;                                            /* Lebar penuh card */
+  height:140px;                                          /* Tinggi gambar */
+  object-fit:cover;                                      /* Gambar rapi */
+  border-radius:8px;                                     /* Sudut gambar */
+  margin-bottom:.6rem;                                   /* Jarak bawah */
+}
+
+footer{
+  text-align:center;                                     /* Teks rata tengah */
+  padding:2rem 0;                                        /* Ruang atas bawah */
+  margin-top:2rem;                                       /* Jarak atas */
+  color:var(--muted);                                    /* Warna abu */
+}
+
+/* ===================== ANIMASI ===================== */
+
+/* Fade Up */
+.fade-up{
+  opacity:0;                                             /* Mulai transparan */
+  transform:translateY(20px);                            /* Turun 20px */
+  transition:opacity .8s ease-out,                       /* Animasi muncul */
+             transform .8s ease-out;
+}
+
+.fade-up.show{
+  opacity:1;                                             /* Jadi terlihat */
+  transform:translateY(0);                               /* Posisi normal */
+}
+
+/* Typing Effect */
+.typing{
+  width:0;                                               /* Lebarnya awal = 0 */
+  overflow:hidden;                                       /* Sembunyikan teks yang belum muncul */
+  white-space:nowrap;                                    /* Satu baris, tidak turun */
+  border-right:2px solid rgb(255,255,255);             /* Garis efek kursor */
+  animation:
+    typing 4s steps(1000) forwards,                      /* Animasi mengetik */
+    blink .8s infinite;                                  /* Animasi kursor berkedip */
+  font-size:2.6rem;                                      /* Ukuran font */
+  color:rgb(255,255,255);                              /* Warna teks */
+  margin-bottom:.6rem;                                   /* Jarak bawah */
+  line-height:1.02;                                      /* Tinggi baris */
+}
+
+@keyframes typing{
+  from{ width:0; }                                       /* Awal: tidak terlihat */
+  to{ width:73%; }                                       /* Akhir: tampil 73% panjang */
+}
+
+@keyframes blink{
+  50%{ border-color:transparent; }                       /* Berkedip menghilang */
+}
+
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="container nav">
+    <div style="display:flex;gap:.8rem;align-items:center">
+      <div class="brand">Explore the mountain</div>
+      <div style="color:var(--muted);font-weight:600">Alam & Petualangan</div>
+    </div>
+
+    <nav>
+      <a href="index.html" class="active">Home</a>
+      <a href="destinasi.html">Destinasi</a>
+      <a href="galery.html">Galeri</a>
+      <a href="story.html">Story</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-video">
+    <video playsinline autoplay muted loop>
+      <source src="VideoGunung.mp4" type="video/mp4">
+    </video>
+  </div>
+
+  <div class="hero-overlay"></div>
+
+  <div class="container hero-inner">
+    <div>
+
+      <!--  Explore the mountain = typing -->
+      <h1 class="typing">Explore the mountain</h1>
+
+      <!-- Nature meets modern = dipisah di bawah -->
+      <h2 style="color:white;font-size:1.8rem;margin-top:.3rem;margin-bottom:1rem;text-shadow:0 0 6px #000;">
+        Nature meets modern
+      </h2>
+
+      <p class="fade-up"><i>Menjelajahi Puncak-Puncak Ikonik Di Indonesia: Arjuno, Rinjani, Semeru, Bromo — Destinasi, Galeri, Dan Cerita Pendakian.</i></p>
+    </div>
+
+    <aside class="hero-card fade-up">
+      <img src="bromo.jpg" alt="Gunung panorama">
+      <p class="muted" style="color:black"><abbr><b>View Gunung <i>Bromo</i></abbr></b></p>
+    </aside>
+  </div>
+</section>
+
+<main class="container">
+
+<section id="destinations" class="block">
+  <div class="section-title"><h3>Destinasi Gunung</h3></div>
+  <p class="section-sub">Empat Gunung Unggulan yang Sering Menjadi Tujuan Pendakian.</p>
+
+  <div class="features">
+    <div class="feature fade-up">
+      <h4>Gunung Arjuno</h4>
+      <p>Gunung Arjuno merupakan salah satu tujuan pendakian...</p>
+      <a class="btn ghost" href="GunungArjuno.html">Selengkapnya</a>
+    </div>
+
+    <div class="feature fade-up">
+      <h4>Gunung Rinjani</h4>
+      <p>Gunung ini menjadi salah satu puncak tertinggi di Indonesia...</p>
+      <a class="btn ghost" href="GunungRinjani.html">Selengkapnya</a>
+    </div>
+
+    <div class="feature fade-up">
+      <h4>Gunung Semeru</h4>
+      <p>Gunung Semeru, dijuluki Mahameru...</p>
+      <a class="btn ghost" href="GunungSemeru.html">Selengkapnya</a>
+    </div>
+
+    <div class="feature fade-up">
+      <h4>Gunung Bromo</h4>
+      <p>Gunung Bromo terkenal sebagai objek wisata utama...</p>
+      <a class="btn ghost" href="GunungBromo.html">Selengkapnya</a>
+    </div>
+  </div>
+</section>
+
+<section id="gallery" class="block">
+  <div class="section-title"><h3>Galeri Foto</h3></div>
+  <p class="section-sub">Kumpulan Foto Pemandangan Gunung.</p>
+
+  <div class="gallery-grid">
+    <div class="gallery-item"><img src="arjuno.jpg"></div>
+    <div class="gallery-item"><img src="bromo.jpg"></div>
+    <div class="gallery-item"><img src="semeru.jpg"></div>
+    <div class="gallery-item"><img src="rinjani.jpg"></div>
+    <div class="gallery-item"><img src="Bromo.jpeg"></div>
+    <div class="gallery-item"><img src="Semeru.jpeg"></div>
+    <div class="gallery-item"><img src="Arjuno.jpeg"></div>
+    <div class="gallery-item"><img src="Rinjani.jpeg"></div>
+  </div>
+</section>
+
+<section id="story" class="block">
+  <div class="section-title"><h3>Story — Pengalaman Mendaki</h3></div>
+  <p class="section-sub">Cuplikan Pendakian.</p>
+
+  <div class="story-grid">
+    <div class="story-card fade-up">
+      <img src="arjuno.jpg">
+      <h4>Menginjak Puncak Arjuno</h4>
+      <p class="muted">Rute hutan dan savana — pengalaman dua hari.</p>
+    </div>
+
+    <div class="story-card fade-up">
+      <img src="Rinjani.jpeg">
+      <h4>Segara Anak — Rinjani</h4>
+      <p class="muted">Danau kawah yang menyejukkan.</p>
+    </div>
+
+    <div class="story-card fade-up">
+      <img src="semeru.jpg">
+      <h4>Sunrise dari Semeru</h4>
+      <p class="muted">Momen harmoni alam dan cahaya.</p>
+    </div>
+
+    <div class="story-card fade-up">
+      <img src="Bromo.jpeg">
+      <h4>Sunset dari Bromo</h4>
+      <p class="muted">Momen yang menakjubkan di Bromo.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  © <span id="year"></span> Dzaky Alfareza 
+</footer>
+
+<script>
+  // Mengambil elemen dengan id="year" dari dokumen HTML
+  document.getElementById("year").textContent = new Date().getFullYear();
+  // → Mengisi teks elemen tersebut dengan tahun saat ini (misalnya 2025)
+
+  /* Fade Up Observer */
+  // Membuat sebuah IntersectionObserver untuk memantau elemen saat muncul di viewport
+  const observer = new IntersectionObserver((entries)=>{
+    // 'entries' berisi daftar elemen yang sedang diamati
+    entries.forEach(entry=>{
+      // Mengecek apakah elemen sedang terlihat (masuk ke viewport sesuai threshold)
+      if(entry.isIntersecting){
+        // Jika terlihat, tambahkan class "show" ke elemen tersebut
+        entry.target.classList.add("show");
+      }
+    });
+  },{
+    // threshold:0.2 artinya elemen dianggap terlihat jika minimal 20% bagian elemen masuk viewport
+    threshold:0.2
+  });
+
+  // Mencari semua elemen dengan class "fade-up"
+  document.querySelectorAll(".fade-up").forEach(el=>{
+    // Setiap elemen "fade-up" akan diamati oleh observer
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
